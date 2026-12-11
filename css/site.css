@@ -245,13 +245,27 @@ button, input, textarea { font: inherit; color: inherit; }
 .points p { color: var(--muted); font-size: 16px; }
 
 /* ---------- who we are ---------- */
-.owners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.owner { display: flex; gap: 24px; align-items: flex-start; padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .4s, transform .4s var(--ease); }
-.owner:hover { border-color: rgba(var(--accent-rgb), .45); transform: translateY(-4px); }
-.owner__mark { flex: none; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; font: 800 30px/1 var(--display); font-stretch: 112%; color: var(--accent); background: radial-gradient(circle at 30% 25%, #2a2516, var(--bg-2)); box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), .55), 0 0 30px rgba(var(--accent-rgb), .12); }
+.owners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.owner { padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .4s; }
+.owner:hover { border-color: rgba(var(--accent-rgb), .45); }
+.owner__head { display: flex; gap: 20px; align-items: center; }
+.owner__mark { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font: 800 26px/1 var(--display); font-stretch: 112%; color: var(--accent); background: radial-gradient(circle at 30% 25%, #2a2516, var(--bg-2)); box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), .55), 0 0 30px rgba(var(--accent-rgb), .12); }
 .owner h3 { font-size: 30px; font-stretch: 110%; }
-.owner__role { margin: 8px 0 14px; font: 600 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.owner p:last-child { color: var(--muted); }
+.owner__role { margin-top: 8px; font: 600 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.owner__bio { margin: 22px 0 24px; color: var(--muted); }
+.garage { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.garage > .car { grid-column: span 3; }
+.garage:has(> .car:nth-child(4)) > .car:not(.car--now) { grid-column: span 2; }
+.garage:has(> .car:nth-child(4)) > .car:not(.car--now) figcaption span { display: none; }
+.car { margin: 0; position: relative; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-2); }
+.garage > .car--now { grid-column: 1 / -1; }
+.car img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s var(--ease); }
+.car--now img { aspect-ratio: 16 / 9; }
+.car:hover img { transform: scale(1.05); }
+.car figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; gap: 8px; padding: 28px 14px 12px; background: linear-gradient(0deg, rgba(11,12,13,.9), rgba(11,12,13,0)); }
+.car figcaption b { font: 700 16px/1.15 var(--display); font-stretch: 106%; }
+.car figcaption span { flex: none; padding: 5px 10px; border-radius: 999px; font: 600 11px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.12); }
+.car--now figcaption span { background: var(--accent); color: var(--accent-ink); }
 
 /* ---------- process ---------- */
 .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: s; }
@@ -390,9 +404,10 @@ button, input, textarea { font: inherit; color: inherit; }
   .choices--4 { grid-template-columns: repeat(2, 1fr); }
   .choices--3, .choices--2, .fields { grid-template-columns: 1fr; }
   .qb__group { padding: 20px; }
-  .owner { padding: 24px; gap: 18px; }
-  .owner__mark { width: 64px; height: 64px; font-size: 22px; }
+  .owner { padding: 20px; }
+  .owner__mark { width: 60px; height: 60px; font-size: 21px; }
   .owner h3 { font-size: 24px; }
+  .car figcaption b { font-size: 14px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
   .footer__cta .btn { width: 100%; }
