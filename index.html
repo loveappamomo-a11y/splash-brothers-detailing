@@ -75,14 +75,6 @@
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Polish &amp; wax</span><i></i><span>Interior deep clean</span><i></i><span>Wheels &amp; tires</span><i></i><span>Full detail</span><i></i><span>Fond du Lac, WI</span><i></i>
-      <span>Polish &amp; wax</span><i></i><span>Interior deep clean</span><i></i><span>Wheels &amp; tires</span><i></i><span>Full detail</span><i></i><span>Fond du Lac, WI</span><i></i>
-    </div>
-  </div>
-
   <!-- RESULTS -->
   <section class="section" id="results" aria-labelledby="results-title">
     <div class="container">
@@ -118,55 +110,68 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- SERVICES & PRICING (prices from the shop's own June 2024 services graphic) -->
   <section class="section section--alt" id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="head head--split">
         <div>
-          <p class="eyebrow" data-reveal>02 &mdash; Services</p>
-          <h2 id="services-title" data-reveal>Four services.<br><span class="dim">Book one or stack them.</span></h2>
+          <p class="eyebrow" data-reveal>02 &mdash; Services &amp; pricing</p>
+          <h2 id="services-title" data-reveal>Straight prices.<br><span class="dim">No guesswork.</span></h2>
         </div>
-        <p class="head__copy" data-reveal>Every vehicle is different, so every job is quoted for yours: its size, its condition and the work you want.</p>
+        <p class="head__copy" data-reveal>Starting prices for a standard vehicle. Bigger vehicles and heavier jobs can cost more, and we confirm your price before any work starts.</p>
       </div>
 
-      <div class="services">
-        <article class="svc" data-reveal>
-          <div class="svc__media"><img src="images/web/explorer-04-700.jpg" alt="Glossy white paint on a front bumper after polishing" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__num">01</span>
-            <h3>Polish &amp; wax</h3>
-            <p>Machine polish lifts swirls, water spots and grime, then a coat of wax seals the gloss in.</p>
-            <ul><li>Wash and decontaminate</li><li>Machine polish</li><li>Wax protection</li></ul>
+      <div class="pricing">
+        <article class="plan" data-reveal>
+          <div class="plan__media"><img src="images/web/explorer-08-700.jpg" alt="A clean driver’s seat, floor mat and dash after an interior detail" loading="lazy"></div>
+          <div class="plan__body">
+            <div class="plan__top"><h3>Interior</h3><p class="plan__price"><span>$</span>80</p></div>
+            <ul class="plan__list"><li>Vacuum</li><li>Windows</li><li>Interior wipe-down</li><li>Door jambs</li><li>Floor mats</li></ul>
+            <a class="btn btn--ghost btn--block plan__cta" href="#quote" data-pkg="Interior">Choose Interior</a>
           </div>
         </article>
-        <article class="svc" data-reveal>
-          <div class="svc__media"><img src="images/web/explorer-08-700.jpg" alt="A clean driver’s seat, floor mat and dash" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__num">02</span>
-            <h3>Interior deep clean</h3>
-            <p>Seats, carpets and mats vacuumed and cleaned; dash, console and door panels wiped down.</p>
-            <ul><li>Full vacuum</li><li>Mats and carpets</li><li>Dash, console &amp; doors</li></ul>
+
+        <article class="plan plan--wide" data-reveal>
+          <div class="plan__media"><img src="images/web/vette-2-700.jpg" alt="Glossy orange paint on a Corvette hood after an exterior detail" loading="lazy"></div>
+          <div class="plan__body">
+            <div class="plan__top"><h3>Exterior</h3><p class="plan__from">3 packages</p></div>
+            <a class="tier" href="#quote" data-pkg="Exterior Essential">
+              <span class="tier__head"><b>Essential</b><span class="tier__price">$80</span></span>
+              <span class="tier__desc">Foam wash, windows, wheels and tires</span>
+            </a>
+            <a class="tier" href="#quote" data-pkg="Exterior Premium">
+              <span class="tier__head"><b>Premium</b><span class="tier__price">$120</span></span>
+              <span class="tier__desc">Essential, plus a decontamination wash and exterior sealant</span>
+            </a>
+            <a class="tier tier--top" href="#quote" data-pkg="Paint correction">
+              <span class="tier__head"><b>Paint correction</b><span class="tier__price">$350+</span></span>
+              <span class="tier__desc">Everything in Premium, clay bar, sealed with wax. Ceramic options available.</span>
+            </a>
           </div>
         </article>
-        <article class="svc" data-reveal>
-          <div class="svc__media"><img src="images/web/explorer-06-700.jpg" alt="A clean alloy wheel with a red brake caliper" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__num">03</span>
-            <h3>Wheels &amp; tires</h3>
-            <p>Brake dust cleaned off the faces and barrels, then the tires cleaned and dressed.</p>
-            <ul><li>Faces and barrels</li><li>Brake dust removal</li><li>Tire dressing</li></ul>
+
+        <article class="plan plan--feature" data-reveal>
+          <div class="plan__media"><img src="images/web/explorer-01-700.jpg" alt="A white Ford Explorer in the shop bay for a full detail" loading="lazy"></div>
+          <div class="plan__body">
+            <div class="plan__top"><h3>Full detail</h3><p class="plan__from">Inside &amp; out</p></div>
+            <a class="tier" href="#quote" data-pkg="Full detail Essential">
+              <span class="tier__head"><b>Essential</b><span class="tier__price">$140</span></span>
+              <span class="tier__desc">Interior package plus the Essential exterior</span>
+            </a>
+            <a class="tier tier--top" href="#quote" data-pkg="Full detail Premium">
+              <span class="tier__head"><b>Premium</b><span class="tier__price">$180</span></span>
+              <span class="tier__desc">Interior plus Premium exterior, interior stain removal, interior scented, plastics and vinyl dressed, leather cleaned and conditioned</span>
+            </a>
           </div>
         </article>
-        <article class="svc svc--feature" data-reveal>
-          <div class="svc__media"><img src="images/web/explorer-01-700.jpg" alt="The white Ford Explorer in the shop bay" loading="lazy"></div>
-          <div class="svc__body">
-            <span class="svc__num">04</span>
-            <h3>Full detail</h3>
-            <p>Everything above in one visit, inside and out. One drop-off, one quote.</p>
-            <ul><li>Exterior polish &amp; wax</li><li>Interior deep clean</li><li>Wheels &amp; tires</li></ul>
-            <a class="link-arrow" href="#quote" data-service="Full detail">Request a full detail <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-          </div>
-        </article>
+      </div>
+
+      <div class="extras" data-reveal>
+        <div class="extras__addons">
+          <h3>Add-ons</h3>
+          <ul><li><span>Pet hair removal</span><b>+$25</b></li><li><span>Stain removal</span><b>from +$20</b></li><li><span>3rd row and more</span><b>from +$30</b></li></ul>
+        </div>
+        <p class="extras__note"><b>$50 deposit to book.</b> It’s non-refundable and goes toward your service. Prices can change with vehicle size and condition.</p>
       </div>
     </div>
   </section>
@@ -228,7 +233,7 @@
           <p class="eyebrow" data-reveal>05 &mdash; Quote</p>
           <h2 id="quote-title" data-reveal>Build your<br><span class="dim">quote request.</span></h2>
         </div>
-        <p class="head__copy" data-reveal>Pick what you need and we’ll reply by email with a price and an open day. Takes under a minute.</p>
+        <p class="head__copy" data-reveal>Pick a package and see your estimate. We’ll reply by email with your confirmed price and an open day.</p>
       </div>
 
       <form class="qb" id="qb" novalidate data-reveal>
@@ -244,14 +249,22 @@
           </fieldset>
 
           <fieldset class="qb__group" aria-describedby="err-svc">
-            <legend><span class="qb__n">2</span>Services <span class="qb__hint">(pick one or more)</span></legend>
+            <legend><span class="qb__n">2</span>Package</legend>
             <div class="choices choices--2">
-              <label class="choice choice--row"><input type="checkbox" name="svc" value="Polish & wax"><span class="choice__box"><b>Polish &amp; wax</b><small>Gloss back, paint protected</small></span></label>
-              <label class="choice choice--row"><input type="checkbox" name="svc" value="Interior deep clean"><span class="choice__box"><b>Interior deep clean</b><small>Seats, carpets, mats, trim</small></span></label>
-              <label class="choice choice--row"><input type="checkbox" name="svc" value="Wheels & tires"><span class="choice__box"><b>Wheels &amp; tires</b><small>Brake dust off, tires dressed</small></span></label>
-              <label class="choice choice--row"><input type="checkbox" name="svc" value="Full detail"><span class="choice__box"><b>Full detail</b><small>All of it, inside and out</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Interior" data-price="80"><span class="choice__box"><b>Interior <em>$80</em></b><small>Vacuum, windows, wipe-down, jambs, mats</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Exterior Essential" data-price="80"><span class="choice__box"><b>Exterior Essential <em>$80</em></b><small>Foam wash, windows, wheels and tires</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Exterior Premium" data-price="120"><span class="choice__box"><b>Exterior Premium <em>$120</em></b><small>Adds decontamination wash and sealant</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Paint correction" data-price="350" data-plus><span class="choice__box"><b>Paint correction <em>$350+</em></b><small>Clay bar, wax seal, ceramic options</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Full detail Essential" data-price="140"><span class="choice__box"><b>Full detail Essential <em>$140</em></b><small>Interior plus Essential exterior</small></span></label>
+              <label class="choice choice--row choice--radio"><input type="radio" name="pkg" value="Full detail Premium" data-price="180"><span class="choice__box"><b>Full detail Premium <em>$180</em></b><small>Interior plus Premium exterior and extras</small></span></label>
             </div>
-            <p class="field__error" id="err-svc" hidden>Pick at least one service.</p>
+            <p class="field__error" id="err-svc" hidden>Pick a package.</p>
+            <p class="qb__sub">Add-ons <span class="qb__hint">(optional)</span></p>
+            <div class="choices choices--3">
+              <label class="choice choice--row"><input type="checkbox" name="addon" value="Pet hair removal" data-price="25"><span class="choice__box"><b>Pet hair <em>+$25</em></b></span></label>
+              <label class="choice choice--row"><input type="checkbox" name="addon" value="Stain removal" data-price="20" data-plus><span class="choice__box"><b>Stains <em>+$20+</em></b></span></label>
+              <label class="choice choice--row"><input type="checkbox" name="addon" value="3rd row and more" data-price="30" data-plus><span class="choice__box"><b>3rd row <em>+$30+</em></b></span></label>
+            </div>
           </fieldset>
 
           <fieldset class="qb__group">
@@ -280,9 +293,12 @@
             <h3 id="sum-title" class="qb__vehicle" data-sum="vehicle">Your vehicle</h3>
             <dl class="qb__list">
               <div><dt>Type</dt><dd data-sum="type">Car</dd></div>
-              <div><dt>Services</dt><dd data-sum="svc">None picked yet</dd></div>
+              <div><dt>Package</dt><dd data-sum="svc">None picked yet</dd></div>
+              <div><dt>Add-ons</dt><dd data-sum="addons">None</dd></div>
               <div><dt>Condition</dt><dd data-sum="cond">Light</dd></div>
             </dl>
+            <div class="qb__estimate"><span>Estimated from</span><strong data-sum="est">$0</strong></div>
+            <p class="qb__fine">Final price depends on vehicle size and condition. A $50 deposit books your spot and goes toward the service.</p>
             <div class="qb__progress" aria-hidden="true"><span id="qb-bar"></span></div>
             <button class="btn btn--primary btn--lg btn--block" type="submit">Send quote request <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
             <p class="qb__status" role="status" id="qb-status"></p>

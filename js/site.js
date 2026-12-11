@@ -116,8 +116,8 @@
     (window.requestIdleCallback || setTimeout)(() => tabs.slice(1).forEach((t) => { load(t.dataset.before); load(t.dataset.after); }));
   }
 
-  /* ---------- service cards: cursor glow ---------- */
-  $$('.svc').forEach((card) => {
+  /* ---------- pricing cards: cursor glow ---------- */
+  $$('.plan').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -148,36 +148,42 @@
     const bar = $('#qb-bar');
     const status = $('#qb-status');
     const fields = { name: $('#q-name'), email: $('#q-email'), vehicle: $('#q-vehicle'), notes: $('#q-notes') };
-    const picked = () => $$('input[name="svc"]:checked', form).map((i) => i.value);
+    const pkg = () => $('input[name="pkg"]:checked', form);
+    const addons = () => $$('input[name="addon"]:checked', form);
+    const money = (n) => '$' + n.toLocaleString('en-US');
+
+    const estimate = () => {
+      const p = pkg();
+      if (!p) return null;
+      const items = [p, ...addons()];
+      const total = items.reduce((t, i) => t + Number(i.dataset.price || 0), 0);
+      const plus = items.some((i) => i.hasAttribute('data-plus'));
+      return { total, plus };
+    };
 
     const update = () => {
       const type = $('input[name="type"]:checked', form)?.value || '';
       const cond = ($('input[name="cond"]:checked', form)?.value || '').split(':')[0];
-      const svc = picked();
+      const p = pkg();
+      const a = addons().map((i) => i.value);
+      const est = estimate();
       sum('vehicle').textContent = fields.vehicle.value.trim() || 'Your vehicle';
       sum('type').textContent = type;
-      sum('svc').textContent = svc.length ? svc.join(', ') : 'None picked yet';
+      sum('svc').textContent = p ? p.value : 'None picked yet';
+      sum('addons').textContent = a.length ? a.join(', ') : 'None';
       sum('cond').textContent = cond;
-      const done = [svc.length > 0, !!fields.name.value.trim(), /\S+@\S+\.\S+/.test(fields.email.value), !!fields.vehicle.value.trim()];
+      sum('est').textContent = est ? money(est.total) + (est.plus ? '+' : '') : '$0';
+      const done = [!!p, !!fields.name.value.trim(), /\S+@\S+\.\S+/.test(fields.email.value), !!fields.vehicle.value.trim()];
       bar.style.setProperty('--p', `${20 + (done.filter(Boolean).length / done.length) * 80}%`);
     };
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     update();
 
-    // "Full detail" covers the rest: picking it clears the others, and the reverse
-    form.addEventListener('change', (e) => {
-      if (e.target.name !== 'svc' || !e.target.checked) return;
-      const boxes = $$('input[name="svc"]', form);
-      if (e.target.value === 'Full detail') boxes.forEach((b) => { if (b !== e.target) b.checked = false; });
-      else boxes.forEach((b) => { if (b.value === 'Full detail') b.checked = false; });
-      update();
-    });
-
-    // links elsewhere on the page can preselect a service
-    $$('[data-service]').forEach((a) => a.addEventListener('click', () => {
-      const box = $(`input[name="svc"][value="${a.dataset.service}"]`, form);
-      if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+    // a package link or button elsewhere on the page preselects it
+    $$('[data-pkg]').forEach((a) => a.addEventListener('click', () => {
+      const r = $(`input[name="pkg"][value="${a.dataset.pkg}"]`, form);
+      if (r) { r.checked = true; update(); $('#err-svc').hidden = true; }
     }));
 
     const showError = (input, errId, bad) => {
@@ -190,7 +196,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const errors = [];
-      if (showError(null, 'err-svc', picked().length === 0)) errors.push($('input[name="svc"]', form));
+      if (showError(null, 'err-svc', !pkg())) errors.push($('input[name="pkg"]', form));
       if (showError(fields.name, 'err-name', !fields.name.value.trim())) errors.push(fields.name);
       if (showError(fields.email, 'err-email', !/^\S+@\S+\.\S+$/.test(fields.email.value.trim()))) errors.push(fields.email);
       if (showError(fields.vehicle, 'err-vehicle', !fields.vehicle.value.trim())) errors.push(fields.vehicle);
@@ -201,17 +207,21 @@
       }
       const type = $('input[name="type"]:checked', form).value;
       const cond = $('input[name="cond"]:checked', form).value;
-      const subject = `Quote request: ${fields.vehicle.value.trim()} (${picked().join(', ')})`;
+      const est = estimate();
+      const a = addons().map((i) => i.value);
+      const subject = `Quote request: ${fields.vehicle.value.trim()} (${pkg().value})`;
       const body = [
         `Name: ${fields.name.value.trim()}`,
         `Email: ${fields.email.value.trim()}`,
         `Vehicle: ${fields.vehicle.value.trim()} (${type})`,
-        `Services: ${picked().join(', ')}`,
+        `Package: ${pkg().value}`,
+        `Add-ons: ${a.length ? a.join(', ') : 'None'}`,
         `Condition: ${cond}`,
+        `Website estimate: from ${money(est.total)}${est.plus ? '+' : ''}`,
         fields.notes.value.trim() ? `Notes: ${fields.notes.value.trim()}` : '',
         '',
         'Sent from the Splash Brothers Detailing website.'
-      ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+      ].filter((l, i, arr) => l !== '' || arr[i - 1] !== '').join('\n');
       status.textContent = 'Opening your email app with the request filled in. Press send there to finish.';
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
