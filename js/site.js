@@ -53,6 +53,17 @@
     });
   }
 
+  /* ---------- in-page links: show the target's content before the scroll ends ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    const scope = target.closest('section, footer') || target;
+    scope.querySelectorAll('[data-reveal]').forEach((el) => { el.style.transition = 'none'; el.classList.add('is-in'); });
+    void scope.offsetHeight;
+  });
+
   /* ---------- before / after slider ---------- */
   const cmp = $('#compare');
   if (cmp) {
@@ -125,20 +136,26 @@
     });
   });
 
-  /* ---------- process line fills as you scroll ---------- */
+  /* ---------- process: 1, 2, 3 light up one after another ---------- */
   const steps = $('#steps');
   if (steps) {
     const items = $$('.step', steps);
-    const tick = () => {
-      const r = steps.getBoundingClientRect();
-      const vh = innerHeight;
-      const p = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.7 - r.top) / (r.height || 1)));
-      steps.style.setProperty('--progress', p.toFixed(3));
-      items.forEach((it, i) => it.classList.toggle('is-lit', p >= (items.length === 1 ? 0 : i / (items.length - 1)) - 0.02));
-    };
-    tick();
-    addEventListener('scroll', tick, { passive: true });
-    addEventListener('resize', tick);
+    const lightAll = () => { steps.style.setProperty('--progress', 1); items.forEach((it) => it.classList.add('is-lit')); };
+    if (reduce || !('IntersectionObserver' in window)) {
+      lightAll();
+    } else {
+      const STEP = 1400; // ms the line takes from one number to the next
+      const run = () => {
+        items.forEach((it, i) => {
+          setTimeout(() => {
+            it.classList.add('is-lit');
+            if (i < items.length - 1) steps.style.setProperty('--progress', (i + 1) / (items.length - 1));
+          }, 300 + i * (STEP + 250));
+        });
+      };
+      const seen = new IntersectionObserver(([en]) => { if (en.isIntersecting) { seen.disconnect(); run(); } }, { threshold: 0.45 });
+      seen.observe(steps);
+    }
   }
 
   /* ---------- quote builder ---------- */
