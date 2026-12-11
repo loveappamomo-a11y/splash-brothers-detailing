@@ -1,0 +1,10 @@
+.taste-skill/
+.claude/
+shots/
+images/fb/
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/layout/img/
+assets/moments/_demo/
+*.mjs

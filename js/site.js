@@ -1,0 +1,222 @@
+(() => {
+  'use strict';
+  const EMAIL = 'sbdetailing9697@gmail.com';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- nav: solid on scroll, active link, mobile menu ---------- */
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 24);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const toggle = $('.nav__toggle');
+  const menu = $('#mobile-menu');
+  const setMenu = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+    nav.classList.toggle('is-scrolled', open || scrollY > 24);
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  const links = $$('.nav__links a');
+  const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const spy = () => {
+    const mid = innerHeight * 0.45;
+    const cur = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    links.forEach((a) => a.classList.toggle('is-active', !!cur && a.getAttribute('href') === '#' + cur.id));
+  };
+  spy();
+  addEventListener('scroll', spy, { passive: true });
+
+  /* ---------- reveal on scroll (staggered inside a group) ---------- */
+  const revealEls = $$('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
+      el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+      io.observe(el);
+    });
+  }
+
+  /* ---------- before / after slider ---------- */
+  const cmp = $('#compare');
+  if (cmp) {
+    const range = $('.compare__range', cmp);
+    const after = $('.compare__after', cmp);
+    const before = $('.compare__before img', cmp);
+    const label = $('#compare-label');
+    const set = (v) => { v = Math.max(0, Math.min(100, v)); cmp.style.setProperty('--pos', v + '%'); range.value = v; };
+    range.addEventListener('input', () => set(+range.value));
+
+    let dragging = false;
+    const fromEvent = (e) => { const r = cmp.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+    cmp.addEventListener('pointerdown', (e) => { dragging = true; cmp.classList.add('is-drag'); cmp.setPointerCapture(e.pointerId); fromEvent(e); });
+    cmp.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; cmp.classList.remove('is-drag'); };
+    cmp.addEventListener('pointerup', stop);
+    cmp.addEventListener('pointercancel', stop);
+
+    // a short hint sweep the first time the slider scrolls into view
+    if (!reduce) {
+      const hint = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        hint.disconnect();
+        const t0 = performance.now();
+        const frame = (t) => {
+          if (dragging) return;
+          const p = Math.min((t - t0) / 1600, 1);
+          set(50 + Math.sin(p * Math.PI * 2) * 18 * (1 - p));
+          if (p < 1) requestAnimationFrame(frame);
+        };
+        setTimeout(() => requestAnimationFrame(frame), 500);
+      }, { threshold: 0.6 });
+      hint.observe(cmp);
+    }
+
+    const tabs = $$('.tabs [role="tab"]');
+    const load = (src) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+    const select = async (tab) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      cmp.classList.add('is-loading');
+      await Promise.all([load(tab.dataset.before), load(tab.dataset.after)]);
+      before.src = tab.dataset.before; before.alt = tab.dataset.altBefore;
+      after.src = tab.dataset.after; after.alt = tab.dataset.altAfter;
+      label.textContent = tab.dataset.label;
+      range.setAttribute('aria-label', 'Before and after slider: ' + tab.dataset.label);
+      cmp.classList.remove('is-loading');
+      set(50);
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus(); select(n);
+      });
+    });
+    // warm the cache for the other pairs once the page is idle
+    (window.requestIdleCallback || setTimeout)(() => tabs.slice(1).forEach((t) => { load(t.dataset.before); load(t.dataset.after); }));
+  }
+
+  /* ---------- service cards: cursor glow ---------- */
+  $$('.svc').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* ---------- process line fills as you scroll ---------- */
+  const steps = $('#steps');
+  if (steps) {
+    const items = $$('.step', steps);
+    const tick = () => {
+      const r = steps.getBoundingClientRect();
+      const vh = innerHeight;
+      const p = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.7 - r.top) / (r.height || 1)));
+      steps.style.setProperty('--progress', p.toFixed(3));
+      items.forEach((it, i) => it.classList.toggle('is-lit', p >= (items.length === 1 ? 0 : i / (items.length - 1)) - 0.02));
+    };
+    tick();
+    addEventListener('scroll', tick, { passive: true });
+    addEventListener('resize', tick);
+  }
+
+  /* ---------- quote builder ---------- */
+  const form = $('#qb');
+  if (form) {
+    const sum = (k) => $(`[data-sum="${k}"]`, form);
+    const bar = $('#qb-bar');
+    const status = $('#qb-status');
+    const fields = { name: $('#q-name'), email: $('#q-email'), vehicle: $('#q-vehicle'), notes: $('#q-notes') };
+    const picked = () => $$('input[name="svc"]:checked', form).map((i) => i.value);
+
+    const update = () => {
+      const type = $('input[name="type"]:checked', form)?.value || '';
+      const cond = ($('input[name="cond"]:checked', form)?.value || '').split(':')[0];
+      const svc = picked();
+      sum('vehicle').textContent = fields.vehicle.value.trim() || 'Your vehicle';
+      sum('type').textContent = type;
+      sum('svc').textContent = svc.length ? svc.join(', ') : 'None picked yet';
+      sum('cond').textContent = cond;
+      const done = [svc.length > 0, !!fields.name.value.trim(), /\S+@\S+\.\S+/.test(fields.email.value), !!fields.vehicle.value.trim()];
+      bar.style.setProperty('--p', `${20 + (done.filter(Boolean).length / done.length) * 80}%`);
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    update();
+
+    // "Full detail" covers the rest: picking it clears the others, and the reverse
+    form.addEventListener('change', (e) => {
+      if (e.target.name !== 'svc' || !e.target.checked) return;
+      const boxes = $$('input[name="svc"]', form);
+      if (e.target.value === 'Full detail') boxes.forEach((b) => { if (b !== e.target) b.checked = false; });
+      else boxes.forEach((b) => { if (b.value === 'Full detail') b.checked = false; });
+      update();
+    });
+
+    // links elsewhere on the page can preselect a service
+    $$('[data-service]').forEach((a) => a.addEventListener('click', () => {
+      const box = $(`input[name="svc"][value="${a.dataset.service}"]`, form);
+      if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+    }));
+
+    const showError = (input, errId, bad) => {
+      const err = $('#' + errId);
+      err.hidden = !bad;
+      if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      return bad;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errors = [];
+      if (showError(null, 'err-svc', picked().length === 0)) errors.push($('input[name="svc"]', form));
+      if (showError(fields.name, 'err-name', !fields.name.value.trim())) errors.push(fields.name);
+      if (showError(fields.email, 'err-email', !/^\S+@\S+\.\S+$/.test(fields.email.value.trim()))) errors.push(fields.email);
+      if (showError(fields.vehicle, 'err-vehicle', !fields.vehicle.value.trim())) errors.push(fields.vehicle);
+      if (errors.length) {
+        status.textContent = errors.length === 1 ? 'One thing to fix above.' : `${errors.length} things to fix above.`;
+        errors[0].focus();
+        return;
+      }
+      const type = $('input[name="type"]:checked', form).value;
+      const cond = $('input[name="cond"]:checked', form).value;
+      const subject = `Quote request: ${fields.vehicle.value.trim()} (${picked().join(', ')})`;
+      const body = [
+        `Name: ${fields.name.value.trim()}`,
+        `Email: ${fields.email.value.trim()}`,
+        `Vehicle: ${fields.vehicle.value.trim()} (${type})`,
+        `Services: ${picked().join(', ')}`,
+        `Condition: ${cond}`,
+        fields.notes.value.trim() ? `Notes: ${fields.notes.value.trim()}` : '',
+        '',
+        'Sent from the Splash Brothers Detailing website.'
+      ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+      status.textContent = 'Opening your email app with the request filled in. Press send there to finish.';
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
+  const y = $('#year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
