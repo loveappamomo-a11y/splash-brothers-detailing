@@ -101,7 +101,10 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--nav-h) + 48px) 0 0; isolation: isolate; overflow: hidden; }
 .hero__media { position: absolute; inset: 0; z-index: -2; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; transform: scale(1.12); animation: heroZoom 2.4s var(--ease) forwards; }
+.hero__media picture { display: contents; }
+@media (min-width: 901px) { .hero__media { left: 40%; } .hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(11,12,13,0) 28%); }
+  .hero__shade { background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 30%, rgba(11,12,13,.7) 42%, rgba(11,12,13,.12) 62%, rgba(11,12,13,0) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(11,12,13,0) 30%), radial-gradient(50% 50% at 15% 40%, rgba(255,107,44,.10), transparent 70%); } }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform: scale(1.12); animation: heroZoom 2.4s var(--ease) forwards; }
 @keyframes heroZoom { to { transform: scale(1.02); } }
 .hero__shade { position: absolute; inset: 0; z-index: -1;
   background:
@@ -113,7 +116,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .hero__eyebrow { color: var(--ink); background: rgba(255,255,255,.07); border: 1px solid var(--line-2); padding: 10px 16px; border-radius: 999px; letter-spacing: .1em; font-size: 12px; backdrop-filter: blur(8px); }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(255,107,44,.6); animation: pulse 2.4s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(255,107,44,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,44,0); } }
-.hero__title { margin-top: 28px; font-size: clamp(56px, 10.5vw, 156px); font-weight: 800; font-stretch: 118%; line-height: .9; letter-spacing: -0.035em; text-transform: uppercase; }
+.hero__title { margin-top: 28px; font-size: clamp(56px, 7.4vw, 120px); font-weight: 800; font-stretch: 118%; line-height: .9; letter-spacing: -0.035em; text-transform: uppercase; }
 .hero__title .line { display: block; }
 .hero__title em { font-style: normal; }
 .sheen {
@@ -327,8 +330,11 @@ button, input, textarea { font: inherit; color: inherit; }
   body { font-size: 16px; }
   .brand__name { font-size: 16px; }
   .hero { padding-top: calc(var(--nav-h) + 24px); }
-  .hero__media img { object-position: 70% 50%; }
-  .hero__shade { background: linear-gradient(0deg, rgba(11,12,13,1) 0%, rgba(11,12,13,.92) 45%, rgba(11,12,13,.45) 75%, rgba(11,12,13,.35) 100%); }
+  .hero { min-height: 0; justify-content: flex-start; padding-top: calc(50svh - 24px); }
+  .hero__media { bottom: auto; height: 54svh; }
+  .hero__media img { object-position: 55% 62%; }
+  .hero__shade { bottom: auto; height: 54svh; background: linear-gradient(0deg, var(--bg) 0%, rgba(11,12,13,.6) 22%, rgba(11,12,13,0) 50%), linear-gradient(180deg, rgba(11,12,13,.7) 0%, rgba(11,12,13,0) 22%); }
+  .hero__title { margin-top: 20px; }
   .hero__actions .btn { width: 100%; }
   .hero__facts { grid-template-columns: 1fr; }
   .fact, .fact + .fact { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
