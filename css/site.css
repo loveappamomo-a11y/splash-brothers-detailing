@@ -249,6 +249,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .owner { display: flex; flex-direction: column; padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .4s; }
 .owner:hover { border-color: rgba(var(--accent-rgb), .45); }
 .owner__head { display: flex; gap: 20px; align-items: center; }
+img.owner__mark { width: 96px; height: 96px; object-fit: cover; padding: 3px; background: var(--bg-2); }
 .owner__mark { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font: 800 26px/1 var(--display); font-stretch: 112%; color: var(--accent); background: radial-gradient(circle at 30% 25%, #2a2516, var(--bg-2)); box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), .55), 0 0 30px rgba(var(--accent-rgb), .12); }
 .owner h3 { font-size: 30px; font-stretch: 110%; }
 .owner__role { margin-top: 8px; font: 600 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
@@ -406,7 +407,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .choices--3, .choices--2, .fields { grid-template-columns: 1fr; }
   .qb__group { padding: 20px; }
   .owner { padding: 20px; }
-  .owner__mark { width: 60px; height: 60px; font-size: 21px; }
+  .owner__mark, img.owner__mark { width: 72px; height: 72px; font-size: 21px; }
   .owner h3 { font-size: 24px; }
   .car figcaption b { font-size: 14px; }
   .car img { height: 120px; }
