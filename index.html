@@ -15,12 +15,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=21">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<link rel="stylesheet" href="css/site.css?v=22">
+<script>document.documentElement.classList.replace("no-js","js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},4000)}</script>
 <link rel="preload" as="image" href="images/web/hero-vette.jpg" media="(min-width: 641px)">
 <link rel="preload" as="image" href="images/web/hero-vette-tall.jpg" media="(max-width: 640px)">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__car">
+    <div class="intro__side"><span class="intro__lamp"></span><span class="intro__lamp"></span></div>
+    <div class="intro__grille"><span></span><span></span></div>
+    <div class="intro__side"><span class="intro__lamp"></span><span class="intro__lamp"></span></div>
+  </div>
+  <p class="intro__name">Splash Brothers<small>Detailing</small></p>
+  <div class="intro__flood"></div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -410,6 +419,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=21" defer></script>
+<script src="js/site.js?v=22" defer></script>
 </body>
 </html>

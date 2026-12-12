@@ -5,6 +5,25 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- headlight intro: plays on open, a click or key skips it ---------- */
+  const intro = $('#intro');
+  if (intro && document.documentElement.classList.contains('intro-on')) {
+    let ended = false;
+    const end = () => {
+      if (ended) return;
+      ended = true;
+      intro.classList.add('is-done');
+      document.documentElement.classList.remove('intro-on');
+      setTimeout(() => intro.remove(), 500);
+      removeEventListener('keydown', end);
+    };
+    intro.addEventListener('click', end);
+    addEventListener('keydown', end);
+    setTimeout(end, 2750);
+  } else if (intro) {
+    intro.remove();
+  }
+
   /* ---------- nav: solid on scroll, active link, mobile menu ---------- */
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 24);
