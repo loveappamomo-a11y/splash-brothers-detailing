@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=20">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <link rel="preload" as="image" href="images/web/hero-vette.jpg" media="(min-width: 641px)">
 <link rel="preload" as="image" href="images/web/hero-vette-tall.jpg" media="(max-width: 640px)">
@@ -173,7 +173,7 @@
           <h3>Add-ons</h3>
           <ul><li><span>Pet hair removal</span><b>+$25</b></li><li><span>Stain removal</span><b>from +$20</b></li><li><span>3rd row and more</span><b>from +$30</b></li></ul>
         </div>
-        <p class="extras__note"><b>$50 deposit to book.</b> It’s non-refundable and goes toward your service. Prices can change with vehicle size and condition.</p>
+        <p class="extras__note"><b>$50 deposit to book.</b> It’s non-refundable and goes toward your service. Prices shown are for a car in good shape. SUVs add 15%, trucks 20% and vans 25%; an overdue clean adds 15% and a heavy job 30%. The quote builder works it out for you.</p>
       </div>
     </div>
   </section>
@@ -291,10 +291,10 @@
           <fieldset class="qb__group">
             <legend><span class="qb__n">1</span>Vehicle type</legend>
             <div class="choices choices--4">
-              <label class="choice"><input type="radio" name="type" value="Car" checked><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 17h42v-4l-6-2-6-6H16l-6 6-7 2z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg>Car</span></label>
-              <label class="choice"><input type="radio" name="type" value="SUV"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-6l-5-2-4-6H10L6 10l-3 2z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg>SUV</span></label>
-              <label class="choice"><input type="radio" name="type" value="Truck"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-7H26V5H13l-5 6H3z"/><circle cx="12" cy="18" r="3.5"/><circle cx="36" cy="18" r="3.5"/></svg>Truck</span></label>
-              <label class="choice"><input type="radio" name="type" value="Van"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-8l-6-6H5l-2 3z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg>Van</span></label>
+              <label class="choice"><input type="radio" name="type" value="Car" checked data-mult="1"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 17h42v-4l-6-2-6-6H16l-6 6-7 2z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg><b>Car</b><small>Base price</small></span></label>
+              <label class="choice"><input type="radio" name="type" value="SUV" data-mult="1.15"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-6l-5-2-4-6H10L6 10l-3 2z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg><b>SUV</b><small>+15%</small></span></label>
+              <label class="choice"><input type="radio" name="type" value="Truck" data-mult="1.2"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-7H26V5H13l-5 6H3z"/><circle cx="12" cy="18" r="3.5"/><circle cx="36" cy="18" r="3.5"/></svg><b>Truck</b><small>+20%</small></span></label>
+              <label class="choice"><input type="radio" name="type" value="Van" data-mult="1.25"><span class="choice__box"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 18h42v-8l-6-6H5l-2 3z"/><circle cx="13" cy="18" r="3.5"/><circle cx="35" cy="18" r="3.5"/></svg><b>Van</b><small>+25%</small></span></label>
             </div>
           </fieldset>
 
@@ -320,9 +320,9 @@
           <fieldset class="qb__group">
             <legend><span class="qb__n">3</span>Condition right now</legend>
             <div class="choices choices--3">
-              <label class="choice"><input type="radio" name="cond" value="Light: regular upkeep" checked><span class="choice__box"><b>Light</b><small>Regular upkeep</small></span></label>
-              <label class="choice"><input type="radio" name="cond" value="Moderate: overdue"><span class="choice__box"><b>Moderate</b><small>Overdue for a clean</small></span></label>
-              <label class="choice"><input type="radio" name="cond" value="Heavy: needs real work"><span class="choice__box"><b>Heavy</b><small>Needs real work</small></span></label>
+              <label class="choice"><input type="radio" name="cond" value="Light: regular upkeep" data-mult="1" checked><span class="choice__box"><b>Light</b><small>Regular upkeep</small><em class="choice__tag">No extra</em></span></label>
+              <label class="choice"><input type="radio" name="cond" value="Moderate: overdue" data-mult="1.15"><span class="choice__box"><b>Moderate</b><small>Overdue for a clean</small><em class="choice__tag">+15%</em></span></label>
+              <label class="choice"><input type="radio" name="cond" value="Heavy: needs real work" data-mult="1.3"><span class="choice__box"><b>Heavy</b><small>Needs real work</small><em class="choice__tag">+30%</em></span></label>
             </div>
           </fieldset>
 
@@ -346,6 +346,12 @@
               <div><dt>Package</dt><dd data-sum="svc">None picked yet</dd></div>
               <div><dt>Add-ons</dt><dd data-sum="addons">None</dd></div>
               <div><dt>Condition</dt><dd data-sum="cond">Light</dd></div>
+            </dl>
+            <dl class="qb__break" aria-live="polite">
+              <div><dt>Package</dt><dd data-sum="b-pkg">$0</dd></div>
+              <div><dt>Vehicle size</dt><dd data-sum="b-size">$0</dd></div>
+              <div><dt>Condition</dt><dd data-sum="b-cond">$0</dd></div>
+              <div><dt>Add-ons</dt><dd data-sum="b-add">$0</dd></div>
             </dl>
             <div class="qb__estimate"><span>Estimated from</span><strong data-sum="est">$0</strong></div>
             <p class="qb__fine">Final price depends on vehicle size and condition. A $50 deposit books your spot and goes toward the service.</p>
@@ -374,11 +380,36 @@
       <nav class="footer__col" aria-label="Site"><h3>Site</h3><a href="#results">Results</a><a href="#services">Services</a><a href="#shop">The shop</a><a href="#about">Who we are</a><a href="#process">Process</a></nav>
       <div class="footer__col"><h3>Contact</h3><a href="mailto:sbdetailing9697@gmail.com">Email us</a><a href="https://www.facebook.com/SBDetailing9697">Facebook</a><span>Fond du Lac, WI</span></div>
     </div>
-    <p class="footer__word" aria-hidden="true">Splash Brothers</p>
+    <div class="drive" aria-hidden="true">
+      <p class="footer__word">Splash Brothers</p>
+      <p class="footer__word footer__word--lit">Splash Brothers</p>
+      <svg class="drive__car" viewBox="-130 0 680 124" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
+          <linearGradient id="trail" x1="1" x2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity=".9"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4b52"/><stop offset=".45" stop-color="#1c1d21"/><stop offset="1" stop-color="#050506"/></linearGradient>
+        </defs>
+        <g class="drive__fx">
+          <path d="M392 66 L540 44 L540 98 L392 76 Z" fill="url(#beam)"/>
+          <path class="drive__streak" d="M-120 54h120" stroke="url(#trail)" stroke-width="3" stroke-linecap="round"/>
+          <path class="drive__streak" d="M-90 72h96" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/>
+          <path class="drive__streak" d="M-128 86h120" stroke="url(#trail)" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="200" cy="116" rx="190" ry="6" fill="#000" opacity=".55"/>
+        <path d="M10 92 L6 76 Q6 64 18 60 L72 54 Q100 30 128 26 L200 22 Q222 22 240 34 L262 50 L346 56 Q382 60 392 72 L396 86 Q396 92 388 92 L344 92 A26 26 0 0 0 292 92 L112 92 A26 26 0 0 0 60 92 Z" fill="url(#paint)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M84 54 Q108 34 130 31 L196 28 Q214 28 228 38 L244 50 Z" fill="#1d1f24" stroke="var(--accent)" stroke-width="1.5" opacity=".95"/>
+        <path d="M168 29 L166 52" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M100 66 L380 70" stroke="var(--accent)" stroke-width="1" opacity=".45"/>
+        <path d="M376 64 L392 70 L390 76 L374 72 Z" fill="#fff3cf"/>
+        <rect x="6" y="64" width="9" height="8" rx="2" fill="#ff3b3b"/>
+        <g class="drive__wheel" style="transform-origin:86px 92px"><circle cx="86" cy="92" r="23" fill="#0b0c0d" stroke="#2a2a2a" stroke-width="3"/><circle cx="86" cy="92" r="15" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M86 77v30M71 92h30M75.4 81.4l21.2 21.2M96.6 81.4l-21.2 21.2" stroke="var(--accent)" stroke-width="2" opacity=".85"/><circle cx="86" cy="92" r="3" fill="var(--accent)"/></g>
+        <g class="drive__wheel" style="transform-origin:318px 92px"><circle cx="318" cy="92" r="23" fill="#0b0c0d" stroke="#2a2a2a" stroke-width="3"/><circle cx="318" cy="92" r="15" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M318 77v30M303 92h30M307.4 81.4l21.2 21.2M328.6 81.4l-21.2 21.2" stroke="var(--accent)" stroke-width="2" opacity=".85"/><circle cx="318" cy="92" r="3" fill="var(--accent)"/></g>
+      </svg>
+    </div>
     <div class="footer__legal"><span>&copy; <span id="year">2026</span> Splash Brothers Detailing</span><a href="#top">Back to top &uarr;</a></div>
   </div>
 </footer>
 
-<script src="js/site.js?v=17" defer></script>
+<script src="js/site.js?v=20" defer></script>
 </body>
 </html>

@@ -169,13 +169,20 @@
     const addons = () => $$('input[name="addon"]:checked', form);
     const money = (n) => '$' + n.toLocaleString('en-US');
 
+    const round5 = (n) => Math.round(n / 5) * 5;
+    // size and condition scale the package; add-ons stay flat
     const estimate = () => {
       const p = pkg();
       if (!p) return null;
-      const items = [p, ...addons()];
-      const total = items.reduce((t, i) => t + Number(i.dataset.price || 0), 0);
-      const plus = items.some((i) => i.hasAttribute('data-plus'));
-      return { total, plus };
+      const base = Number(p.dataset.price || 0);
+      const sizeM = Number($('input[name="type"]:checked', form)?.dataset.mult || 1);
+      const condM = Number($('input[name="cond"]:checked', form)?.dataset.mult || 1);
+      const size = round5(base * (sizeM - 1));
+      const cond = round5((base + size) * (condM - 1));
+      const add = addons().reduce((t, i) => t + Number(i.dataset.price || 0), 0);
+      const total = base + size + cond + add;
+      const plus = [p, ...addons()].some((i) => i.hasAttribute('data-plus'));
+      return { base, size, cond, add, total, plus };
     };
 
     const update = () => {
@@ -190,6 +197,10 @@
       sum('addons').textContent = a.length ? a.join(', ') : 'None';
       sum('cond').textContent = cond;
       sum('est').textContent = est ? money(est.total) + (est.plus ? '+' : '') : '$0';
+      sum('b-pkg').textContent = est ? money(est.base) : '$0';
+      sum('b-size').textContent = est ? '+' + money(est.size) : '+$0';
+      sum('b-cond').textContent = est ? '+' + money(est.cond) : '+$0';
+      sum('b-add').textContent = est ? '+' + money(est.add) : '+$0';
       const done = [!!p, !!fields.name.value.trim(), /\S+@\S+\.\S+/.test(fields.email.value), !!fields.vehicle.value.trim()];
       bar.style.setProperty('--p', `${20 + (done.filter(Boolean).length / done.length) * 80}%`);
     };
@@ -234,7 +245,7 @@
         `Package: ${pkg().value}`,
         `Add-ons: ${a.length ? a.join(', ') : 'None'}`,
         `Condition: ${cond}`,
-        `Website estimate: from ${money(est.total)}${est.plus ? '+' : ''}`,
+        `Website estimate: from ${money(est.total)}${est.plus ? '+' : ''} (package ${money(est.base)}, size +${money(est.size)}, condition +${money(est.cond)}, add-ons +${money(est.add)})`,
         fields.notes.value.trim() ? `Notes: ${fields.notes.value.trim()}` : '',
         '',
         'Sent from the Splash Brothers Detailing website.'
@@ -242,6 +253,44 @@
       status.textContent = 'Opening your email app with the request filled in. Press send there to finish.';
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
+  }
+
+  /* ---------- footer: a BMW drives through the wordmark ---------- */
+  const drive = $('.drive');
+  if (drive && !reduce && 'IntersectionObserver' in window) {
+    const car = $('.drive__car', drive);
+    let visible = false, running = false;
+    const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    const run = () => {
+      running = true;
+      const W = drive.clientWidth;
+      const cw = car.getBoundingClientRect().width;
+      const D = 3000;
+      const t0 = performance.now();
+      drive.classList.remove('is-fading');
+      drive.classList.add('is-driving');
+      const step = (t) => {
+        const p = Math.min((t - t0) / D, 1);
+        const x = -cw + (W + cw * 1.15) * ease(p);
+        car.style.transform = 'translateX(' + x + 'px)';
+        // gold follows just behind the car's front bumper (the body sits right of the viewBox's lead-in)
+        const front = x + cw * 0.79;
+        drive.style.setProperty('--lit', Math.max(0, Math.min(100, (front / W) * 100)) + '%');
+        if (p < 1) { requestAnimationFrame(step); return; }
+        drive.classList.remove('is-driving');
+        setTimeout(() => drive.classList.add('is-fading'), 1400);
+        setTimeout(() => {
+          drive.style.setProperty('--lit', '0%');
+          car.style.transform = 'translateX(-120%)';
+          if (visible) run(); else running = false;
+        }, 1400 + 1100 + 2600);
+      };
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && !running) setTimeout(run, 400);
+    }, { threshold: 0.6 }).observe(drive);
   }
 
   const y = $('#year');

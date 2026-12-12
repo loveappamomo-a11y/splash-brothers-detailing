@@ -340,6 +340,11 @@ img.owner__mark { width: 96px; height: 96px; object-fit: cover; padding: 3px; ba
 .choice--radio .choice__box::before { border-radius: 50%; }
 .choice--radio .choice__box::after { left: 23px; width: 10px; height: 10px; margin-top: -5px; border: 0; border-radius: 50%; background: var(--accent-ink); transform: scale(0); }
 .choice--radio input:checked + .choice__box::after { transform: scale(1); }
+.choice__tag { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--accent); }
+.qb__break { margin: 0; display: grid; gap: 6px; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.qb__break div { display: flex; justify-content: space-between; font-size: 14px; }
+.qb__break dt { color: var(--muted); }
+.qb__break dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .qb__estimate { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px; border-radius: var(--radius-sm); background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .3); }
 .qb__estimate span { font-size: 14px; color: var(--muted); }
 .qb__estimate strong { font: 800 40px/1 var(--display); font-stretch: 110%; color: var(--accent); letter-spacing: -0.02em; }
@@ -357,11 +362,21 @@ img.owner__mark { width: 96px; height: 96px; object-fit: cover; padding: 3px; ba
 .footer__col a, .footer__col span { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
 .footer__col span { color: var(--muted); }
 .footer__col a:hover { color: var(--accent); }
-.footer__word { animation: wordPulse 4.5s ease-in-out infinite; font: 800 min(6.9vw, 100px)/.9 var(--display); font-stretch: 125%; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); margin: 8px 0 32px; text-align: center; }
-@keyframes wordPulse {
-  0%, 100% { color: transparent; -webkit-text-stroke-color: rgba(var(--accent-rgb), .22); text-shadow: none; }
-  50% { color: var(--accent); -webkit-text-stroke-color: var(--accent); text-shadow: 0 0 36px rgba(var(--accent-rgb), .35); }
-}
+.footer__word { -webkit-text-stroke-color: rgba(var(--accent-rgb), .22); font: 800 min(6.9vw, 100px)/.9 var(--display); font-stretch: 125%; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); margin: 8px 0 32px; text-align: center; }
+/* BMW drive-through on the footer wordmark */
+.drive { position: relative; margin: 8px 0 32px; padding-top: min(5.5vw, 80px); overflow: hidden; --lit: 0%; }
+.drive .footer__word { margin: 0; }
+.footer__word--lit { position: absolute; left: 0; right: 0; bottom: 0; color: var(--accent); -webkit-text-stroke-color: var(--accent); text-shadow: 0 0 36px rgba(var(--accent-rgb), .4); clip-path: inset(0 calc(100% - var(--lit)) 0 0); opacity: 1; transition: opacity 1s ease; }
+.drive.is-fading .footer__word--lit { opacity: 0; }
+.drive__car { position: absolute; left: 0; bottom: -3%; height: 100%; width: auto; transform: translateX(-120%); will-change: transform; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.drive__fx { opacity: 0; transition: opacity .3s; }
+.drive.is-driving .drive__fx { opacity: 1; }
+.drive.is-driving .drive__wheel { animation: wheelSpin .35s linear infinite; }
+.drive.is-driving .drive__streak { animation: streak .5s linear infinite; }
+.drive.is-driving .drive__car { animation: carBounce .4s ease-in-out infinite alternate; }
+@keyframes wheelSpin { to { transform: rotate(360deg); } }
+@keyframes streak { from { transform: translateX(30px); opacity: 1; } to { transform: translateX(-40px); opacity: .2; } }
+@keyframes carBounce { from { translate: 0 0; } to { translate: 0 -1.5px; } }
 .footer__legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--dim); }
 .footer__legal a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .footer__legal span { display: inline-flex; align-items: center; min-height: 44px; }
@@ -423,5 +438,6 @@ img.owner__mark { width: 96px; height: 96px; object-fit: cover; padding: 3px; ba
   [data-reveal], [data-rise] { opacity: 1 !important; transform: none !important; }
   .hero__media img { transform: none; }
   .shop__badge { animation: none; }
-  .footer__word { animation: none; -webkit-text-stroke-color: rgba(var(--accent-rgb), .5); }
+  .drive__car { display: none; }
+  .footer__word { -webkit-text-stroke-color: rgba(var(--accent-rgb), .5); }
 }
