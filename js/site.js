@@ -14,12 +14,12 @@
       ended = true;
       intro.classList.add('is-done');
       document.documentElement.classList.remove('intro-on');
-      setTimeout(() => intro.remove(), 800);
+      setTimeout(() => intro.remove(), 700);
       removeEventListener('keydown', end);
     };
     intro.addEventListener('click', end);
     addEventListener('keydown', end);
-    setTimeout(end, 5400);
+    setTimeout(end, 4100);
   } else if (intro) {
     intro.remove();
   }
