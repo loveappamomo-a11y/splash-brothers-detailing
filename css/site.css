@@ -82,7 +82,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .nav.is-scrolled { background: rgba(11, 12, 13, .78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
 .nav__bar { height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-.brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2); }
+.brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2); animation: spin 14s linear infinite; }
 .brand__name { font: 800 18px/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; display: flex; flex-direction: column; gap: 3px; }
 .brand__name small { font: 600 11px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 .nav__links { display: flex; gap: 6px; }
@@ -438,6 +438,7 @@ img.owner__mark { width: 96px; height: 96px; object-fit: cover; padding: 3px; ba
   [data-reveal], [data-rise] { opacity: 1 !important; transform: none !important; }
   .hero__media img { transform: none; }
   .shop__badge { animation: none; }
+  .brand img { animation: none; }
   .drive__car { display: none; }
   .footer__word { -webkit-text-stroke-color: rgba(var(--accent-rgb), .5); }
 }
